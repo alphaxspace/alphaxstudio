@@ -32,6 +32,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:n
 <div class="card"><h3>Command every branch</h3>Infantry, tanks, artillery, air force, missiles and navy.</div>
 <div class="card"><h3>City by city</h3>Fight over major cities, watch countryballs clash and see land fall piece by piece.</div>
 <div class="card"><h3>Allies and rivals</h3>Form alliances and climb the world leaderboard.</div></div></section>
+<section id="ios"><h2>On iPhone or iPad?</h2><div class="card"><p>Play in your browser, no APK needed.</p><ol><li>Open this site in Safari.</li><li>Tap <b>Play on iPhone</b>.</li><li>Tap Share, then <b>Add to Home Screen</b>.</li></ol><a class="btn" href="play.html">Play on iPhone</a></div></section>
 <section id="about"><h2>The studio</h2><p>AlphaX Studios is the game side of <a href="https://alphaxspace.github.io/">AlphaX</a>. We build small, ambitious games and improve them with player feedback.</p><div class="grid">
 <div class="card"><h3>Bhavay Sharma</h3>Founder &amp; CEO</div><div class="card"><h3>Aarush Sharma</h3>Co-Founder &amp; COO</div></div></section>
 <section id="contact"><h2>Tell us what to build next</h2><p>Found a bug or have an idea? Email <a href="mailto:alphax0755@gmail.com">alphax0755@gmail.com</a>.</p></section>
@@ -44,6 +45,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const c=document.getElementById('sky'),g=c.getContext('2d'),stars=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.8+.4]);
   (function draw(t){if(c.width!=innerWidth){c.width=innerWidth}if(c.height!=innerHeight){c.height=innerHeight}g.clearRect(0,0,c.width,c.height);
     g.fillStyle=getComputedStyle(document.body).color;stars.forEach(([x,y,r],i)=>{g.globalAlpha=.15+.3*Math.abs(Math.sin(t/900+i));g.beginPath();g.arc(x*c.width,(y*c.height+t*r*.008)%c.height,r,0,7);g.fill()});requestAnimationFrame(draw)})(0);
+}
+</script>
+<script>
+/* iPhones and iPads get the web version on the main button */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){
+  const b=document.querySelector('.hero .btn');b.textContent='Play on iPhone / iPad';b.href='play.html';b.removeAttribute('download');
 }
 </script>
 </body></html>
