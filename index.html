@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaX Studios — Indie Game Studio</title>
+<meta name="description" content="AlphaX Studios is a small indie game studio and the maker of Frontline Atlas, a world strategy game.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4efe2;--card:#fffaf0;--ink:#13232e;--hot:#b8331f;--line:#d9ceb2}
+@media(prefers-color-scheme:dark){:root{--bg:#08131c;--card:#10222e;--ink:#eef1ea;--hot:#e4533c;--line:#24404f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Chakra Petch',system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+nav,section,footer{max-width:960px;margin:auto;padding:20px}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}nav a{color:inherit;text-decoration:none;margin-left:16px}.logo{font-size:22px;margin:0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center;padding-block:56px}
+h1{font-size:clamp(40px,9vw,72px);text-transform:uppercase}.hero img{width:min(320px,80%);border-radius:22%;justify-self:center;box-shadow:0 24px 50px #0007}
+.btn{display:inline-block;background:var(--hot);color:#fff;padding:14px 24px;border-radius:6px;text-decoration:none;font-weight:600;margin:8px 8px 0 0}.btn.alt{background:none;color:inherit;border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--hot);border-radius:8px;padding:20px}
+footer{border-top:1px solid var(--line);font-size:14px}a{color:var(--hot)}
+@media(prefers-reduced-motion:no-preference){
+.hero h1,.hero p,.hero .btn{animation:up .8s both}.hero p{animation-delay:.2s}.hero .btn{animation-delay:.35s}
+@keyframes up{from{opacity:0;translate:0 30px}}
+.hero img{animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -16px;rotate:3deg}}
+.hero .btn:not(.alt){background:linear-gradient(110deg,var(--hot) 40%,#f6b04a 50%,var(--hot) 60%) 0/250% 100%;animation:up .8s .35s both,shine 3s 1.2s infinite}@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.btn,.card{transition:translate .25s,scale .25s,box-shadow .25s}.btn:hover,.btn:active{translate:0 -3px}.card:hover,.card:active{translate:0 -6px;box-shadow:0 14px 30px #0005}
+.hide{opacity:0;scale:.92}.seen{transition:opacity .7s,scale .7s,translate .25s,box-shadow .25s}
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style></head><body>
+<nav><p class="logo">ALPHAX STUDIOS</p><div><a href="#game">Game</a><a href="#about">Studio</a><a href="#contact">Contact</a></div></nav>
+<section class="hero"><div><h1>Small team.<br>Whole world.</h1><p>We’re an indie game studio. Our first game, Frontline Atlas, puts the entire map in your hands.</p><a class="btn" href="frontline-atlas.apk" download>Download for Android</a><a class="btn alt" href="#game">See features</a></div><img src="frontline-icon-hd.png" alt="Frontline Atlas icon" onerror="this.remove()"></section>
+<section id="game"><h2>Frontline Atlas</h2><p>A real-time strategy game of conquest on a world map. Needs an internet connection.</p><div class="grid">
+<div class="card"><h3>Three historical eras</h3>Play today’s world, World War II, the age of Napoleon or a mixed ancient world.</div>
+<div class="card"><h3>Command every branch</h3>Infantry, tanks, artillery, air force, missiles and navy.</div>
+<div class="card"><h3>City by city</h3>Fight over major cities, watch countryballs clash and see land fall piece by piece.</div>
+<div class="card"><h3>Allies and rivals</h3>Form alliances and climb the world leaderboard.</div></div></section>
+<section id="about"><h2>The studio</h2><p>AlphaX Studios is the game side of <a href="https://alphaxspace.github.io/">AlphaX</a>. We build small, ambitious games and improve them with player feedback.</p><div class="grid">
+<div class="card"><h3>Bhavay Sharma</h3>Founder &amp; CEO</div><div class="card"><h3>Aarush Sharma</h3>Co-Founder &amp; COO</div></div></section>
+<section id="contact"><h2>Tell us what to build next</h2><p>Found a bug or have an idea? Email <a href="mailto:alphax0755@gmail.com">alphax0755@gmail.com</a>.</p></section>
+<footer>© 2026 AlphaX Studios</footer>
+<canvas id="sky" aria-hidden="true"></canvas>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('hide','seen');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('section h2,.card').forEach(el=>{el.classList.add('hide');io.observe(el)});
+  const c=document.getElementById('sky'),g=c.getContext('2d'),stars=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.8+.4]);
+  (function draw(t){if(c.width!=innerWidth){c.width=innerWidth}if(c.height!=innerHeight){c.height=innerHeight}g.clearRect(0,0,c.width,c.height);
+    g.fillStyle=getComputedStyle(document.body).color;stars.forEach(([x,y,r],i)=>{g.globalAlpha=.15+.3*Math.abs(Math.sin(t/900+i));g.beginPath();g.arc(x*c.width,(y*c.height+t*r*.008)%c.height,r,0,7);g.fill()});requestAnimationFrame(draw)})(0);
+}
+</script>
+</body></html>
